@@ -1,0 +1,196 @@
+
+/* Global Layout */
+
+.app-container {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding: 70px 24px;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.accordion-wrapper {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* Header */
+
+.accordion-header {
+  margin-bottom: 40px;
+}
+
+.header-tag {
+  display: inline-flex;
+  align-items: center;
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.accordion-header h1 {
+  color: #172554;
+  font-size: 36px;
+  font-weight: 750;
+  letter-spacing: -1.2px;
+  margin: 20px 0 12px;
+}
+
+.accordion-header p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Accordion List */
+
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Accordion Card */
+
+.accordion-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.accordion-item:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+}
+
+.accordion-item.active {
+  border-color: #93c5fd;
+  box-shadow: 0 5px 20px rgba(37, 99, 235, 0.06);
+}
+
+/* Question */
+
+.accordion-question {
+  width: 100%;
+  min-height: 72px;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  background: #ffffff;
+  border: none;
+
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.accordion-question:hover {
+  color: #2563eb;
+}
+
+.accordion-question:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: -4px;
+}
+
+/* Expand / Collapse Icon */
+
+.accordion-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f1f5f9;
+  color: #475569;
+
+  border-radius: 8px;
+  font-size: 21px;
+
+  transition: all 0.25s ease;
+}
+
+.accordion-item.active .accordion-icon {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+/* Answer Content */
+
+.accordion-content {
+  padding: 0 22px 22px;
+  animation: revealAnswer 0.25s ease;
+}
+
+.accordion-content p {
+  border-left: 2px solid #3b82f6;
+  padding: 4px 0 4px 16px;
+
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+
+  margin: 0;
+}
+
+/* Animation */
+
+@keyframes revealAnswer {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Footer */
+
+.accordion-footer {
+  margin-top: 30px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+  .app-container {
+    padding: 40px 16px;
+  }
+
+  .accordion-header h1 {
+    font-size: 27px;
+  }
+
+  .accordion-question {
+    min-height: 65px;
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  .accordion-content {
+    padding: 0 15px 18px;
+  }
+}
